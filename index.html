@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17132f"><meta name="description" content="نبرد خط؛ بازی نقطه‌خط آفلاین و آنلاین">
+<title>نبرد خط | LINE BATTLE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100d20;color:#fff;font-family:Tahoma,Arial,sans-serif;padding-bottom:82px}button,input,select{font:inherit}button{cursor:pointer}.topbar{height:68px;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;background:#1b1632;border-bottom:1px solid #33274d;position:sticky;top:0;z-index:5}.brand{font-size:21px;font-weight:bold}.tagline{font-size:10px;color:#a99ac5;letter-spacing:3px;margin-top:3px}.wallet{background:#302445;padding:9px 14px;border-radius:20px;color:#ffd66b}.app{width:min(720px,100%);margin:auto;padding:16px}.page{display:none}.page.active{display:block}.card{background:#1b1730;border:1px solid #33284b;border-radius:18px;padding:17px;margin-bottom:15px;box-shadow:0 8px 24px #0002}.hero{text-align:center;padding:25px 16px;background:linear-gradient(140deg,#33204d,#211b3c)}.hero-mark{width:72px;height:72px;margin:auto;border-radius:22px;background:#ff4777;display:grid;place-items:center;font-size:43px;font-weight:bold}h1{font-size:22px;margin:17px 0 8px}.hero p,.muted{color:#aaa0bd;font-size:12px;line-height:1.9}.grid-menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.menu-tile{background:#211c39;border:1px solid #3b2e55;border-radius:16px;color:#fff;padding:18px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}.menu-tile span{font-size:27px}.menu-tile small{font-size:11px;color:#a99fbd}.status-line{display:flex;align-items:center;gap:9px}.status-dot{width:9px;height:9px;border-radius:50%;background:#e8ad43}.section-head{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 15px}.section-head h2{font-size:19px;margin:0}.pill{font-size:11px;background:#302542;padding:7px 12px;border-radius:20px;color:#d4b8ff}.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}.mode-btn{border:1px solid #49385f;background:#25203d;color:#d8cde9;border-radius:12px;padding:12px 7px;font-size:12px}.mode-btn.selected{background:#713c79;border-color:#e66caa;color:white}.mode-options{margin:12px 0}.hidden{display:none!important}label{display:block;color:#d8cde9;font-size:13px;margin:12px 0}input,select{width:100%;margin-top:8px;padding:12px;border:1px solid #493b60;background:#110e20;color:#fff;border-radius:10px;outline:none}input:focus,select:focus{border-color:#e66caa}.btn{border:0;border-radius:11px;padding:12px 16px;color:#fff;font-weight:bold}.btn.primary{background:linear-gradient(110deg,#ed477e,#9b4be0)}.btn.secondary{background:#39304f;border:1px solid #5b4b73}.btn.danger{background:#8c304c}#startGame,#resetGame{width:100%;margin-top:8px}.two-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}.scoreboard{display:flex;align-items:center;justify-content:space-between;text-align:center;margin-bottom:18px}.player-score{display:flex;flex-direction:column;gap:5px;min-width:75px}.player-score b{font-size:24px}.player-score small{font-size:10px;color:#aaa}.red-score span{color:#ff667d}.blue-score span{color:#62a8ff}.turn-indicator{background:#332747;border-radius:20px;padding:8px 12px;font-size:11px}.game-board{display:grid;grid-template-columns:repeat(7,1fr);gap:0;width:min(100%,390px);margin:10px auto 15px;aspect-ratio:1}.board-cell{position:relative;display:grid;place-items:center;min-width:0;min-height:0}.board-cell.dot{z-index:2}.dot-mark{width:11px;height:11px;border-radius:50%;background:#eee;box-shadow:0 0 8px #fff8}.edge{border:0;padding:0;background:transparent;position:absolute;z-index:1}.edge.h{height:7px;width:100%;top:50%;transform:translateY(-50%);border-radius:8px}.edge.v{width:7px;height:100%;left:50%;transform:translateX(-50%);border-radius:8px}.edge.available{background:#514762}.edge.red{background:#ff4d70}.edge.blue{background:#4b9dff}.box-cell{border-radius:9px;display:grid;place-items:center}.box-cell.red{background:#ff4d7024}.box-cell.blue{background:#4b9dff24}.heart{font-size:clamp(22px,6vw,36px);line-height:1;position:relative}.heart.red{color:#ff5477}.heart.blue{color:#4b9dff}.heart b{position:absolute;inset:0;display:grid;place-items:center;color:white;font-size:clamp(10px,2.7vw,15px)}.game-message{text-align:center;color:#c7badb;font-size:13px;min-height:30px;line-height:1.8}.message-list{height:260px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:10px;background:#110e20;border-radius:12px;margin:12px 0}.message-list.compact{height:150px}.bubble{max-width:85%;padding:10px 12px;border-radius:13px;background:#302642;font-size:13px;line-height:1.8;align-self:flex-start;overflow-wrap:anywhere}.bubble.me{align-self:flex-end;background:#683c77}.send-row{display:flex;gap:8px}.send-row input{margin:0;min-width:0}.send-row button{white-space:nowrap}.assistant-intro{display:flex;align-items:center;gap:12px;margin-bottom:12px}.bot-avatar,.avatar{width:48px;height:48px;border-radius:15px;background:#ed477e;display:grid;place-items:center;font-weight:bold;font-size:25px}.profile-card{display:flex;flex-direction:column;gap:8px}.avatar{width:76px;height:76px;border-radius:50%;margin:0 auto 10px;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.profile-stat{padding:12px;background:#2c2340;border-radius:10px;color:#ffd66b}.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:72px;background:#1b1630;border-top:1px solid #382b50;display:flex;justify-content:space-around;align-items:center;z-index:10;padding-bottom:env(safe-area-inset-bottom)}.bottom-nav button{background:none;border:0;color:#a99fbd;font-size:10px;display:flex;flex-direction:column;gap:5px;align-items:center}.bottom-nav button span{font-size:19px}.bottom-nav button.active{color:#ff6b9b}.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#423253;padding:11px 18px;border-radius:12px;display:none;z-index:20;font-size:12px;max-width:90%;text-align:center}.toast.show{display:block}@media(min-width:600px){.grid-menu{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header class="topbar"><div><div class="brand">نبرد خط ⚔️</div><div class="tagline">LINE BATTLE</div></div><div class="wallet">🪙 <b id="coinCount">500</b></div></header>
+<main class="app">
+<section id="home" class="page active"><div class="hero card"><div class="hero-mark">B</div><h1>به میدان نبرد خوش آمدی</h1><p>خط بکش، مربع‌ها را تصاحب کن و برنده شو.</p></div><div class="grid-menu"><button class="menu-tile" data-page="game"><span>🎮</span><b>بازی</b><small>ربات، آفلاین یا آنلاین</small></button><button class="menu-tile" data-page="chat"><span>💬</span><b>پیام‌ها</b><small>گفتگوی محلی</small></button><button class="menu-tile" data-page="assistant"><span>🤖</span><b>دستیار B</b><small>راهنمای بازی</small></button><button class="menu-tile" data-page="profile"><span>👤</span><b>پروفایل</b><small>حساب محلی شما</small></button></div><div class="card"><div class="status-line"><span class="status-dot" id="networkDot"></span><b id="networkText">در حال بررسی اتصال…</b></div><p class="muted">بازی با ربات و دونفره روی یک گوشی آفلاین است. برای بازی بین دو گوشی از اتصال همتا‌به‌همتای Trystero استفاده می‌شود.</p></div></section>
+<section id="game" class="page"><div class="section-head"><h2>🎮 میدان بازی</h2><span class="pill" id="gameModeLabel">آماده بازی</span></div><div class="card"><div class="mode-grid"><button class="mode-btn selected" data-mode="bot">🤖 بازی با ربات</button><button class="mode-btn" data-mode="local">👥 دونفره آفلاین</button><button class="mode-btn" data-mode="online">🌐 بازی آنلاین</button></div><div id="botOptions" class="mode-options"><label>سطح ربات<select id="botDifficulty"><option value="easy">آسان</option><option value="normal" selected>متوسط</option><option value="hard">سخت</option></select></label></div><div id="onlineOptions" class="mode-options hidden"><p class="muted">برای پیدا کردن خودکار حریف، روی دکمه زیر بزن. اگر تا ۱۵ ثانیه کسی پیدا نشود، بازی با ربات شروع می‌شود.</p><button id="findOpponent" class="btn secondary" style="width:100%">🔎 پیدا کردن حریف</button><p class="muted" id="onlineStatus">بدون کد اتاق؛ جست‌وجوی خودکار حریف.</p></div><button id="startGame" class="btn primary">شروع بازی</button></div><div class="card"><div class="scoreboard"><div class="player-score red-score"><span>🔴 قرمز</span><b id="redScore">0</b><small id="redName">بازیکن ۱</small></div><div class="turn-indicator" id="turnText">نوبت قرمز</div><div class="player-score blue-score"><span>🔵 آبی</span><b id="blueScore">0</b><small id="blueName">بازیکن ۲</small></div></div><div id="board" class="game-board" aria-label="صفحه بازی نقطه خط"></div><div id="gameMessage" class="game-message">یک حالت بازی انتخاب کن و شروع را بزن.</div><button id="resetGame" class="btn secondary">بازی مجدد</button></div><div id="matchChat" class="card hidden"><h3>💬 گفتگوی اتاق</h3><div id="matchMessages" class="message-list compact"></div><form id="matchChatForm" class="send-row"><input id="matchInput" maxlength="500" placeholder="پیام به بازیکن…"><button class="btn primary">ارسال</button></form></div></section>
+<section id="chat" class="page"><div class="section-head"><h2>💬 پیام‌ها</h2></div><div class="card"><b>مکالمه محلی</b><div id="messages" class="message-list"></div><form id="chatForm" class="send-row"><input id="messageInput" maxlength="1000" placeholder="پیامت را بنویس…"><button class="btn primary">ارسال</button></form><p class="muted">این پیام‌ها فقط روی همین دستگاه ذخیره می‌شوند.</p></div></section>
+<section id="assistant" class="page"><div class="section-head"><h2>🤖 دستیار هوشمند B</h2></div><div class="card"><div class="assistant-intro"><div class="bot-avatar">B</div><b>دستیار B</b></div><div id="assistantMessages" class="message-list"><div class="bubble">سلام! درباره قوانین بازی از من بپرس.</div></div><form id="assistantForm" class="send-row"><input id="assistantInput" maxlength="2000" placeholder="هر سؤالی داری بنویس…"><button class="btn primary">ارسال</button></form></div></section>
+<section id="profile" class="page"><div class="section-head"><h2>👤 پروفایل</h2></div><div class="card profile-card"><div id="avatarPreview" class="avatar">B</div><label>نام نمایشی<input id="username" maxlength="24" placeholder="نام شما"></label><label>تصویر پروفایل<input id="photoInput" type="file" accept="image/*"></label><button id="saveProfile" class="btn primary">ذخیره پروفایل</button><div class="profile-stat">🪙 موجودی سکه: <b id="profileCoins">500</b></div></div></section>
+<section id="settings" class="page"><div class="section-head"><h2>⚙️ تنظیمات</h2></div><div class="card"><button id="clearData" class="btn danger">پاک کردن اطلاعات محلی</button><p class="muted">نسخه Trystero — آنلاین همتا‌به‌همتا.</p></div></section>
+</main>
+<nav class="bottom-nav"><button data-page="home" class="active"><span>🏠</span>خانه</button><button data-page="game"><span>🎮</span>بازی</button><button data-page="chat"><span>💬</span>پیام‌ها</button><button data-page="assistant"><span>🤖</span>دستیار</button><button data-page="profile"><span>👤</span>پروفایل</button></nav><div id="toast" class="toast" role="status"></div>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id),STORE="lineBattle_trystero_v1",defaults={coins:500,username:"بازیکن",photo:"",messages:[],wins:0};
+let data;try{data={...defaults,...JSON.parse(localStorage.getItem(STORE)||"{}")}}catch{data={...defaults}}
+let mode="bot",started=false,turn=0,scores=[0,0],edges=[],boxes=[],room=null,roomCode="",onlineUserId=null,onlinePlayerIndex=-1,gameState=null,profileState=null,chatAction=null,moveAction=null,lobbyState=null,hostId=null,unsubs=[],joining=false,roomReady=false;
+const N=4,BOX=3,APP_ID="nabard-khat-online-v1";
+function save(){localStorage.setItem(STORE,JSON.stringify(data));$("coinCount").textContent=data.coins;$("profileCoins").textContent=data.coins}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2800)}
+function page(n){document.querySelectorAll(".page").forEach(e=>e.classList.toggle("active",e.id===n));document.querySelectorAll("[data-page]").forEach(e=>e.classList.toggle("active",e.dataset.page===n))}
+document.querySelectorAll("[data-page]").forEach(e=>e.addEventListener("click",()=>page(e.dataset.page)));
+function net(){const on=navigator.onLine;$("networkText").textContent=on?"اتصال اینترنت برقرار است":"حالت آفلاین";$("networkDot").style.background=on?"#53d69a":"#e8ad43";if(!on&&mode==="online"){$("onlineStatus").textContent="اتصال اینترنت قطع شد؛ بازی آنلاین متوقف شده است.";toast("اتصال اینترنت قطع شد.");}}window.addEventListener("online",net);window.addEventListener("offline",net);net();
+function setMode(m){mode=m;document.querySelectorAll("[data-mode]").forEach(e=>e.classList.toggle("selected",e.dataset.mode===m));$("botOptions").classList.toggle("hidden",m!=="bot");$("onlineOptions").classList.toggle("hidden",m!=="online");$("gameModeLabel").textContent={bot:"بازی با ربات",local:"دونفره آفلاین",online:"بازی آنلاین"}[m];$("matchChat").classList.toggle("hidden",m!=="online");renderBoard()}
+document.querySelectorAll("[data-mode]").forEach(e=>e.addEventListener("click",()=>setMode(e.dataset.mode)));
+function edgeIndex(t,r,c){return t==="h"?r*(N-1)+c:N*(N-1)+r*N+c}function boxEdges(r,c){return[edgeIndex("h",r,c),edgeIndex("h",r+1,c),edgeIndex("v",r,c),edgeIndex("v",r,c+1)]}
+function updateScores(){$("redScore").textContent=scores[0];$("blueScore").textContent=scores[1];$("turnText").textContent=turn===0?"نوبت قرمز":"نوبت آبی"}
+function renderBoard(){const b=$("board");b.innerHTML="";for(let r=0;r<7;r++)for(let c=0;c<7;c++){const cell=document.createElement("div");cell.className="board-cell";if(r%2===0&&c%2===0){cell.classList.add("dot");const d=document.createElement("span");d.className="dot-mark";cell.append(d)}else if(r%2&&c%2){const owner=boxes[((r-1)/2)*BOX+(c-1)/2];cell.classList.add("box-cell");if(owner!==null&&owner!==undefined){cell.classList.add(owner===0?"red":"blue");const h=document.createElement("span");h.className="heart "+(owner===0?"red":"blue");h.textContent="♥";const x=document.createElement("b");x.textContent="B";h.append(x);cell.append(h)}}else{const hor=r%2===0,er=hor?r/2:(r-1)/2,ec=hor?(c-1)/2:c/2,idx=edgeIndex(hor?"h":"v",er,ec),btn=document.createElement("button");btn.className="edge "+(hor?"h":"v")+" "+(edges[idx]===null?"available":edges[idx]===0?"red":"blue");btn.disabled=edges[idx]!==null||!started||(mode==="online"&&onlinePlayerIndex!==turn);btn.setAttribute("aria-label","انتخاب خط");btn.addEventListener("click",()=>playMove(idx));cell.append(btn)}b.append(cell)}}
+function stateObject(){return{edges,boxes,scores,turn,started}}
+function applyState(s){if(!s)return;edges=Array.isArray(s.edges)?s.edges:Array(24).fill(null);boxes=Array.isArray(s.boxes)?s.boxes:Array(9).fill(null);scores=Array.isArray(s.scores)?s.scores:[0,0];turn=Number(s.turn)||0;started=!!s.started;renderBoard();updateScores();if(!started&&boxes.every(x=>x!==null))showWinner()}
+function resetLocal(){edges=Array(24).fill(null);boxes=Array(9).fill(null);scores=[0,0];turn=0;started=true;$("gameMessage").textContent="بازی شروع شد؛ یک خط انتخاب کن.";renderBoard();updateScores()}
+function calculateMove(src,idx){const s={edges:src.edges.slice(),boxes:src.boxes.slice(),scores:src.scores.slice(),turn:src.turn,started:src.started};if(!s.started||s.edges[idx]!==null)return s;const mover=s.turn;s.edges[idx]=mover;let got=false;for(let r=0;r<BOX;r++)for(let c=0;c<BOX;c++){const bi=r*BOX+c;if(s.boxes[bi]===null&&boxEdges(r,c).every(i=>s.edges[i]!==null)){s.boxes[bi]=mover;s.scores[mover]++;got=true}}if(!got)s.turn=1-mover;if(s.boxes.every(x=>x!==null))s.started=false;return s}
+function showWinner(){const w=scores[0]===scores[1]?"بازی مساوی شد":scores[0]>scores[1]?"قرمز برنده شد":"آبی برنده شد";$("gameMessage").textContent=`${w}! نتیجه: ${scores[0]} - ${scores[1]}`}
+function finishCheck(){if(boxes.every(x=>x!==null)){started=false;showWinner();if(mode==="bot"&&scores[0]>scores[1]){data.coins+=25;data.wins++;save();toast("۲۵ سکه جایزه گرفتی!")}return true}return false}
+async function playMove(idx){
+ if(!started||edges[idx]!==null)return;
+ if(mode==="online"){
+  if(!room||!gameState||!roomReady||onlinePlayerIndex!==turn){toast("هنوز نوبت تو نیست یا حریف وصل نیست.");return}
+  if(onlineUserId===hostId){const next=calculateMove(stateObject(),idx);gameState.set(next)}
+  else {try{await moveAction.request({idx},{target:hostId,timeoutMs:5000})}catch{toast("ارتباط با سازنده اتاق قطع شد.")}}
+  return;
+ }
+ const next=calculateMove(stateObject(),idx);applyState(next);finishCheck();if(mode==="bot"&&turn===1&&started)setTimeout(botMove,550)
+}
+function wouldComplete(idx){const a=edges.slice();a[idx]=turn;for(let r=0;r<BOX;r++)for(let c=0;c<BOX;c++)if(boxes[r*BOX+c]===null&&boxEdges(r,c).every(i=>a[i]!==null))return true;return false}
+function wouldGiveBox(idx){const a=edges.slice();a[idx]=turn;for(let r=0;r<BOX;r++)for(let c=0;c<BOX;c++)if(boxes[r*BOX+c]===null&&boxEdges(r,c).filter(i=>a[i]!==null).length===3)return true;return false}
+function botMove(){if(!started||mode!=="bot"||turn!==1)return;const a=edges.map((x,i)=>x===null?i:-1).filter(x=>x>=0),wins=a.filter(wouldComplete);let pick;if(wins.length)pick=wins[Math.floor(Math.random()*wins.length)];else if($("botDifficulty").value==="easy")pick=a[Math.floor(Math.random()*a.length)];else{const safe=a.filter(i=>!wouldGiveBox(i));pick=(safe.length?safe:a)[Math.floor(Math.random()*(safe.length?safe:a).length)]}playMove(pick)}
+$("startGame").onclick=()=>{if(mode==="online"){startMatchmaking();return}$("redName").textContent=data.username||"بازیکن ۱";$("blueName").textContent=mode==="bot"?"ربات":"بازیکن ۲";resetLocal()};
+$("resetGame").onclick=()=>{if(mode==="online"){if(!room||onlinePlayerIndex!==0){toast("فقط سازنده اتاق می‌تواند بازی را از نو شروع کند.");return}gameState.set({edges:Array(24).fill(null),boxes:Array(9).fill(null),scores:[0,0],turn:0,started:true});return}resetLocal()};
+async function leaveRoom(){try{unsubs.forEach(f=>f&&f());unsubs=[];if(room)await room.leave()}catch{}room=null;gameState=null;profileState=null;chatAction=null;moveAction=null;lobbyState=null;hostId=null;onlineUserId=null;onlinePlayerIndex=-1;roomReady=false}
+async function connectRoom(code,create){
+ if(joining)return;joining=true;
+ try{
+  if(!navigator.onLine)throw Error("برای اتصال آنلاین اینترنت را روشن کن.");
+  await leaveRoom();
+  const {joinRoom}=await import("https://esm.run/trystero");
+  roomCode=code.trim().toUpperCase();
+  if(!roomCode)throw Error("کد اتاق را وارد کن.");
+  room=joinRoom({appId:APP_ID,maxUsers:2},roomCode);
+  const self=await room.getSelf();onlineUserId=self.userId;
+  profileState=room.makeUserState("profile",{name:data.username||"بازیکن"});
+  lobbyState=room.makeState("lobby",{hostId:null,guestId:null});
+  gameState=room.makeState("game",{edges:Array(24).fill(null),boxes:Array(9).fill(null),scores:[0,0],turn:0,started:false});
+  chatAction=room.makeAction("chat-message");
+  moveAction=room.makeAction("move-request",{kind:"request"});
+  profileState.set({name:data.username||"بازیکن"});
+  if(create)lobbyState.set({hostId:onlineUserId,guestId:null});
+  const updateLobby=()=>{
+   const l=lobbyState.get()||{};
+   if(!l.hostId)return;
+   hostId=l.hostId;
+   if(!create&&!l.guestId&&onlineUserId!==hostId)lobbyState.set({...l,guestId:onlineUserId});
+   const guest=(lobbyState.get()||{}).guestId;
+   onlinePlayerIndex=onlineUserId===hostId?0:onlineUserId===guest?1:-1;
+   roomReady=!!guest&&!!hostId;
+   const users=profileState.getAll()||{};
+   $("redName").textContent=users[hostId]?.name||"بازیکن ۱";
+   $("blueName").textContent=(guest&&users[guest]?.name)||"در انتظار بازیکن دوم";
+   $("onlineStatus").textContent=roomReady?"هر دو بازیکن متصل هستند. بازی آماده است.": "اتاق ساخته شد؛ کد را برای بازیکن دوم بفرست.";
+   if(roomReady&&create){
+    const current=gameState.get();
+    if(!current||!current.started)gameState.set({edges:Array(24).fill(null),boxes:Array(9).fill(null),scores:[0,0],turn:0,started:true});
+   }
+   renderBoard();
+  };
+  lobbyState.onChange(updateLobby,{replay:true});
+  profileState.onChange(updateLobby,{replay:true});
+  gameState.onChange(s=>{applyState(s);if(s&&s.started)$("gameMessage").textContent="بازی آنلاین در جریان است.";else if(s&&s.boxes?.every(x=>x!==null))showWinner()},{replay:true});
+  if(create)moveAction.onRequest(({idx},{userId})=>{
+   const l=lobbyState.get()||{},g=gameState.get();
+   if(userId!==l.guestId||!g||!g.started||g.turn!==1||!Number.isInteger(idx)||idx<0||idx>=24||g.edges[idx]!==null)return {ok:false};
+   const next=calculateMove(g,idx);gameState.set(next);return {ok:true};
+  });
+  chatAction.onMessage((m,{userId})=>{
+   const el=document.createElement("div");el.className="bubble";
+   const users=profileState.getAll()||{};el.textContent=(users[userId]?.name||m.name||"بازیکن")+": "+m.text;
+   $("matchMessages").append(el);$("matchMessages").scrollTop=$("matchMessages").scrollHeight;
+  });
+  room.onUserJoin(updateLobby);room.onUserLeave(updateLobby);
+  room.onError(e=>{$("onlineStatus").textContent="خطای ارتباط: "+(e.message||e.code||"نامشخص")});
+  $("onlineStatus").textContent="اتصال به حریف برقرار شد.";setMode("online");
+  $("onlineStatus").textContent=create?"حریف پیدا شد؛ میزبان بازی هستی.":"حریف پیدا شد؛ به بازی می‌پیوندی…";
+  $("gameMessage").textContent="منتظر اتصال بازیکن دوم…";
+  updateLobby();toast("اتصال به بازی آنلاین برقرار شد.");
+ }catch(e){$("onlineStatus").textContent=e.message||"اتصال برقرار نشد.";toast(e.message||"اتصال ناموفق بود.")}finally{joining=false}
+}
+
+let queueTimer=null,queueRoom=null,queueProfile=null,queueUnsubs=[],matchmaking=false,matched=false;
+async function closeQueue(){
+ if(queueTimer){clearTimeout(queueTimer);queueTimer=null}
+ try{queueUnsubs.forEach(f=>f&&f());queueUnsubs=[];if(queueRoom)await queueRoom.leave()}catch{}
+ queueRoom=null;queueProfile=null;matchmaking=false;
+}
+async function startMatchmaking(){
+ if(matchmaking||room){toast("در حال اتصال یا جست‌وجوی حریف هستی.");return}
+ if(!navigator.onLine){$("onlineStatus").textContent="اینترنت وصل نیست؛ اتصال را بررسی کن.";toast("برای بازی آنلاین اینترنت لازم است.");return}
+ matchmaking=true;matched=false;setMode("online");
+ $("onlineStatus").textContent="در حال جست‌وجوی حریف… (حداکثر ۱۵ ثانیه)";
+ $("gameMessage").textContent="در صف پیدا کردن بازیکن دیگر هستی…";
+ $("findOpponent").disabled=true;$("findOpponent").textContent="⏳ در حال جست‌وجو…";
+ try{
+  const {joinRoom}=await import("https://esm.run/trystero");
+  queueRoom=joinRoom({appId:APP_ID,maxUsers:50},"nabard-khat-public-matchmaking-v1");
+  queueProfile=queueRoom.makeUserState("queue-profile",{});
+  const self=await queueRoom.getSelf();
+  queueProfile.set({name:data.username||"بازیکن",waiting:true,joinedAt:Date.now()});
+  const tryPair=async()=>{
+   if(!matchmaking||matched||!queueProfile)return;
+   const all=queueProfile.getAll()||{};
+   const waiting=Object.entries(all).filter(([id,v])=>v&&v.waiting===true).map(([id])=>id).sort();
+   if(waiting.length<2)return;
+   const pair=waiting.slice(0,2);
+   if(!pair.includes(self.userId))return;
+   matched=true;
+   const matchCode="lb-match-"+pair.join("-");
+   $("onlineStatus").textContent="حریف پیدا شد! در حال وصل‌کردن بازی…";
+   await closeQueue();
+   $("findOpponent").disabled=false;$("findOpponent").textContent="🔎 جست‌وجوی دوباره";
+   await connectRoom(matchCode,self.userId===pair[0]);
+  };
+  queueProfile.onChange(tryPair,{replay:true});
+  queueRoom.onUserJoin(tryPair);queueRoom.onUserLeave(tryPair);
+  queueTimer=setTimeout(async()=>{
+   if(!matchmaking||matched)return;
+   await closeQueue();
+   $("findOpponent").disabled=false;$("findOpponent").textContent="🔎 پیدا کردن حریف";
+   $("onlineStatus").textContent="در ۱۵ ثانیه حریفی پیدا نشد؛ بازی با ربات شروع شد.";
+   toast("حریفی پیدا نشد؛ بازی با ربات شروع شد.");
+   setMode("bot");$("redName").textContent=data.username||"بازیکن";$("blueName").textContent="ربات";resetLocal();
+  },15000);
+  await tryPair();
+ }catch(e){
+  await closeQueue();$("findOpponent").disabled=false;$("findOpponent").textContent="🔎 پیدا کردن حریف";
+  $("onlineStatus").textContent="اتصال برقرار نشد: "+(e.message||"خطای ناشناخته");
+  toast("اتصال آنلاین ناموفق بود.");
+ }
+}
+$("findOpponent").onclick=startMatchmaking;
+
+$("matchChatForm").onsubmit=async e=>{e.preventDefault();const input=$("matchInput"),text=input.value.trim();if(!text||!chatAction)return;try{await chatAction.send({name:data.username||"بازیکن",text});input.value=""}catch{toast("ارسال پیام انجام نشد.")}};
+function renderMessages(){const b=$("messages");b.innerHTML="";data.messages.forEach(m=>{const e=document.createElement("div");e.className="bubble "+(m.me?"me":"");e.textContent=m.text;b.append(e)});b.scrollTop=b.scrollHeight}
+$("chatForm").onsubmit=e=>{e.preventDefault();const i=$("messageInput"),t=i.value.trim();if(!t)return;data.messages.push({text:t,me:true});i.value="";save();renderMessages()};
+function assistantReply(q){const s=q.toLowerCase();if(s.includes("قانون")||s.includes("بازی"))return"بازیکنان به نوبت یک خط بین دو نقطه مجاور می‌کشند. هرکس ضلع چهارم مربع را کامل کند، آن خانه را می‌گیرد و یک نوبت دیگر بازی می‌کند. در پایان دارنده خانه‌های بیشتر برنده است.";if(s.includes("سکه"))return"با بردن بازی مقابل ربات، ۲۵ سکه جایزه می‌گیری.";if(s.includes("آنلاین")||s.includes("اتاق"))return"یک نفر اتاق می‌سازد و کد اتاق را برای نفر دوم می‌فرستد. نفر دوم همان کد را وارد می‌کند.";if(s.includes("سلام"))return"سلام! خوش اومدی. درباره قوانین بازی یا امکانات برنامه هر سؤالی داری بپرس.";return"در حالت آفلاین می‌توانم درباره قوانین و امکانات بازی راهنمایی بدهم."}
+function addAssistant(t,w){const e=document.createElement("div");e.className="bubble "+w;e.textContent=t;$("assistantMessages").append(e);$("assistantMessages").scrollTop=$("assistantMessages").scrollHeight}
+$("assistantForm").onsubmit=e=>{e.preventDefault();const i=$("assistantInput"),q=i.value.trim();if(!q)return;i.value="";addAssistant(q,"me");addAssistant(assistantReply(q),"bot")};
+function showProfile(){$("username").value=data.username||"";$("avatarPreview").innerHTML=data.photo?`<img src="${data.photo}" alt="تصویر پروفایل">`:"B";$("profileCoins").textContent=data.coins}
+$("saveProfile").onclick=()=>{data.username=$("username").value.trim()||"بازیکن";save();showProfile();if(profileState)profileState.set({name:data.username});toast("پروفایل ذخیره شد.")};
+$("photoInput").onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>1500000){toast("حجم تصویر باید کمتر از ۱.۵ مگابایت باشد.");return}const r=new FileReader();r.onload=()=>{data.photo=r.result;save();showProfile()};r.readAsDataURL(f)};
+$("clearData").onclick=()=>{if(confirm("همه اطلاعات ذخیره‌شده پاک شود؟")){localStorage.removeItem(STORE);data={...defaults};save();showProfile();renderMessages();toast("اطلاعات پاک شد.")}};
+save();showProfile();renderMessages();setMode("bot");renderBoard();updateScores();
+})();
+</script>
+</body></html>
